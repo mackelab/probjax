@@ -168,7 +168,7 @@ def build_heun_adaptive_tablau(dtype: jnp.dtype):
     c = jnp.array([0.0, 1.0], dtype=dtype)
     A = jnp.array([[0.0, 0.0], [1.0, 0.0]], dtype=dtype)
     b_sol = jnp.array([0.5, 0.5], dtype=dtype)
-    b_error = jnp.array([1.0, 0.0], dtype=dtype)
+    b_error = jnp.array([-0.5, 0.5], dtype=dtype)
     b_mid = None
 
     return c, A, b_sol, b_error, b_mid
@@ -255,8 +255,8 @@ def build_bogacki_shampine_tablau(dtype: jnp.dtype):
     )
     # 3rd order solution (same as 4th row of A, making it FSAL)
     b_sol = jnp.array([2.0 / 9.0, 1.0 / 3.0, 4.0 / 9.0, 0.0], dtype=dtype)
-    # 2nd order embedded solution for error estimation
-    b_error = jnp.array([7.0 / 24.0, 0.25, 1.0 / 3.0, 1.0 / 8.0], dtype=dtype)
+    # Difference between the 3rd- and 2nd-order solutions.
+    b_error = b_sol - jnp.array([7.0 / 24.0, 0.25, 1.0 / 3.0, 1.0 / 8.0], dtype=dtype)
     b_mid = None
 
     return c, A, b_sol, b_error, b_mid
